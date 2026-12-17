@@ -6,7 +6,6 @@
 
 Chỉ từ một ảnh minh họa 2D, sử dụng **Google Gemini Nano Banana 3** để tự động tách thành 38 lớp RGBA sạch đẹp, điều khiển ở 60 FPS bằng engine tự viết **WebGL2 Stencil + lưới Bezier 4×4**, hỗ trợ bắt mặt thời gian thực **MediaPipe 52-ARKit** ngay trên trình duyệt, đồng bộ khẩu hình bằng micro/tệp âm thanh và chạy **Desktop Pet trong suốt không viền trên Windows / macOS**.
 
-[**Dùng thử Live Demo**](https://nano-live2d-studio.nano-live2d-studio.workers.dev) · [**Tiếng Việt**](./README.md) · [**English**](./README.en.md)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Cloudflare%20Workers-f38020.svg)](https://nano-live2d-studio.nano-live2d-studio.workers.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ea580c.svg)](./LICENSE)
@@ -14,7 +13,6 @@ Chỉ từ một ảnh minh họa 2D, sử dụng **Google Gemini Nano Banana 3*
 [![Desktop Pet](https://img.shields.io/badge/Desktop%20Pet-Windows%20%26%20macOS-2563eb.svg)](#hướng-dẫn-1-desktop-pet-trong-suốt-windows--macos)
 [![Gemini API](https://img.shields.io/badge/AI-Gemini%20Nano%20Banana%203-f59e0b.svg)](#hướng-dẫn-3-tạo-và-tách-lớp-nhân-vật-bằng-nano-banana-3)
 
-**Bản demo trực tuyến (upstream):** https://nano-live2d-studio.nano-live2d-studio.workers.dev
 
 <br />
 
