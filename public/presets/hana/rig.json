@@ -1,0 +1,885 @@
+{
+  "id": "preset-hana-v2",
+  "name": "Hana (v2 · Tóc mái 2 đốt)",
+  "version": 1,
+  "sourceImageUrl": "/presets/hana/source.png",
+  "width": 2560,
+  "height": 2560,
+  "createdWith": "preset",
+  "createdAt": "2026-12-20T23:55:00+07:00",
+  "modelNote": "See-Through offline + MOUTH_OPEN 8x AA + 3-layer split hair (front_hair / hair_side_l / hair_side_r)",
+  "landmarks": {
+    "headPivot": {
+      "x": 0.5,
+      "y": 0.22400000000000003
+    },
+    "neckPivot": {
+      "x": 0.5,
+      "y": 0.250984375
+    },
+    "headCenter": {
+      "x": 0.5,
+      "y": 0.16512500000000002
+    },
+    "faceRadius": {
+      "rx": 0.053625,
+      "ry": 0.06378125
+    },
+    "eyeR": {
+      "x": 0.471875,
+      "y": 0.169921875,
+      "w": 0.0265625,
+      "h": 0.01953125
+    },
+    "eyeL": {
+      "x": 0.526953125,
+      "y": 0.169921875,
+      "w": 0.02578125,
+      "h": 0.01953125
+    },
+    "nose": {
+      "x": 0.4984375,
+      "y": 0.187890625
+    },
+    "mouth": {
+      "x": 0.50039,
+      "y": 0.20586,
+      "w": 0.02109,
+      "h": 0.00859
+    },
+    "browR": {
+      "x": 0.471875,
+      "y": 0.14765625,
+      "w": 0.0296875
+    },
+    "browL": {
+      "x": 0.529296875,
+      "y": 0.14765625,
+      "w": 0.03046875
+    },
+    "earR": {
+      "x": 0.450390625,
+      "y": 0.178125
+    },
+    "earL": {
+      "x": 0.547265625,
+      "y": 0.178125
+    },
+    "cheekR": {
+      "x": 0.47112499999999996,
+      "y": 0.1859765625
+    },
+    "cheekL": {
+      "x": 0.528875,
+      "y": 0.1859765625
+    },
+    "bustCenter": {
+      "x": 0.5,
+      "y": 0.34,
+      "w": 0.16,
+      "h": 0.12
+    },
+    "hairRootR": {
+      "x": 0.455,
+      "y": 0.13
+    },
+    "hairRootL": {
+      "x": 0.545,
+      "y": 0.13
+    },
+    "bangsRoot": {
+      "x": 0.5,
+      "y": 0.085
+    },
+    "hasLongBackHair": true
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Tóc sau",
+      "role": "back_hair",
+      "group": "hair",
+      "imageUrl": "/presets/hana/parts/back_hair.png",
+      "zIndex": 10,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.38,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.14
+      },
+      "bounds": {
+        "x": 930,
+        "y": 176,
+        "w": 700,
+        "h": 1052
+      },
+      "meshCols": 16,
+      "meshRows": 22,
+      "physicsWeight": 1.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "arm_r",
+      "name": "Tay phải",
+      "role": "arm_r",
+      "group": "body",
+      "imageUrl": "/presets/hana/parts/arm_r.png",
+      "zIndex": 20,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.05,
+      "pivot": {
+        "x": 0.43,
+        "y": 0.27
+      },
+      "bounds": {
+        "x": 888,
+        "y": 666,
+        "w": 280,
+        "h": 842
+      },
+      "meshCols": 10,
+      "meshRows": 18,
+      "physicsWeight": 0.85,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "arm_l",
+      "name": "Tay trái",
+      "role": "arm_l",
+      "group": "body",
+      "imageUrl": "/presets/hana/parts/arm_l.png",
+      "zIndex": 21,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.05,
+      "pivot": {
+        "x": 0.57,
+        "y": 0.27
+      },
+      "bounds": {
+        "x": 1390,
+        "y": 666,
+        "w": 282,
+        "h": 842
+      },
+      "meshCols": 10,
+      "meshRows": 18,
+      "physicsWeight": 0.85,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "body",
+      "name": "Thân & trang phục",
+      "role": "body",
+      "group": "body",
+      "imageUrl": "/presets/hana/parts/body.png",
+      "zIndex": 25,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "bounds": {
+        "x": 974,
+        "y": 476,
+        "w": 612,
+        "h": 1994
+      },
+      "meshCols": 16,
+      "meshRows": 24,
+      "physicsWeight": 0.15,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "ear_r",
+      "name": "Tai phải",
+      "role": "ear_r",
+      "group": "head",
+      "imageUrl": "/presets/hana/parts/ear_r.png",
+      "zIndex": 30,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.18,
+      "pivot": {
+        "x": 0.45,
+        "y": 0.18
+      },
+      "bounds": {
+        "x": 1124,
+        "y": 412,
+        "w": 58,
+        "h": 88
+      },
+      "meshCols": 6,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "ear_l",
+      "name": "Tai trái",
+      "role": "ear_l",
+      "group": "head",
+      "imageUrl": "/presets/hana/parts/ear_l.png",
+      "zIndex": 31,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.18,
+      "pivot": {
+        "x": 0.55,
+        "y": 0.18
+      },
+      "bounds": {
+        "x": 1370,
+        "y": 412,
+        "w": 62,
+        "h": 88
+      },
+      "meshCols": 6,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "head_base",
+      "name": "Khuôn mặt",
+      "role": "head_base",
+      "group": "head",
+      "imageUrl": "/presets/hana/parts/head_base.png",
+      "zIndex": 35,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1148,
+        "y": 272,
+        "w": 264,
+        "h": 314
+      },
+      "meshCols": 16,
+      "meshRows": 16,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "nose",
+      "name": "Mũi",
+      "role": "nose",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/nose.png",
+      "zIndex": 38,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.85,
+      "pivot": {
+        "x": 0.49844,
+        "y": 0.18789
+      },
+      "bounds": {
+        "x": 1268,
+        "y": 472,
+        "w": 16,
+        "h": 18
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_sclera",
+      "name": "Lòng trắng phải",
+      "role": "eye_r_sclera",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_r_sclera.png",
+      "zIndex": 40,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.42,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1174,
+        "y": 410,
+        "w": 68,
+        "h": 50
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_l_sclera",
+      "name": "Lòng trắng trái",
+      "role": "eye_l_sclera",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_l_sclera.png",
+      "zIndex": 41,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.42,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1316,
+        "y": 410,
+        "w": 66,
+        "h": 50
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_iris",
+      "name": "Mống mắt phải",
+      "role": "eye_r_iris",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_r_iris.png",
+      "zIndex": 42,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.45,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1192,
+        "y": 408,
+        "w": 44,
+        "h": 52
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "eye_r_sclera"
+    },
+    {
+      "id": "eye_l_iris",
+      "name": "Mống mắt trái",
+      "role": "eye_l_iris",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_l_iris.png",
+      "zIndex": 43,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.45,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1322,
+        "y": 408,
+        "w": 44,
+        "h": 52
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "eye_l_sclera"
+    },
+    {
+      "id": "eye_l_lashes_lower",
+      "name": "Mi dưới trái",
+      "role": "eye_l_lashes_lower",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_l_lashes_lower.png",
+      "zIndex": 45,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.48,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1330,
+        "y": 452,
+        "w": 32,
+        "h": 8
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_lashes_upper",
+      "name": "Mi trên phải",
+      "role": "eye_r_lashes_upper",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_r_lashes_upper.png",
+      "zIndex": 46,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.16
+      },
+      "bounds": {
+        "x": 1164,
+        "y": 400,
+        "w": 80,
+        "h": 54
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_l_lashes_upper",
+      "name": "Mi trên trái",
+      "role": "eye_l_lashes_upper",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_l_lashes_upper.png",
+      "zIndex": 47,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.16
+      },
+      "bounds": {
+        "x": 1314,
+        "y": 396,
+        "w": 80,
+        "h": 50
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_closed",
+      "name": "Mắt phải nhắm",
+      "role": "eye_r_closed",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_r_closed.png",
+      "zIndex": 48,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1166,
+        "y": 418,
+        "w": 84,
+        "h": 36
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_l_closed",
+      "name": "Mắt trái nhắm",
+      "role": "eye_l_closed",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/eye_l_closed.png",
+      "zIndex": 49,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1308,
+        "y": 418,
+        "w": 82,
+        "h": 36
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Khoang miệng",
+      "role": "mouth_cavity",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/mouth_cavity.png",
+      "zIndex": 51,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.50039,
+        "y": 0.20586
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 504,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Lưỡi",
+      "role": "mouth_tongue",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/mouth_tongue.png",
+      "zIndex": 52,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.50039,
+        "y": 0.20586
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 504,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Răng trên",
+      "role": "mouth_teeth",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/mouth_teeth.png",
+      "zIndex": 53,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.50039,
+        "y": 0.20586
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 504,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Viền môi mở",
+      "role": "mouth_lip_open",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/mouth_lip_open.png",
+      "zIndex": 54,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.50039,
+        "y": 0.20586
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 504,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Miệng chu / O·U",
+      "role": "mouth_pout",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/mouth_pout.png",
+      "zIndex": 55,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.77,
+      "pivot": {
+        "x": 0.50039,
+        "y": 0.20586
+      },
+      "bounds": {
+        "x": 1264,
+        "y": 506,
+        "w": 36,
+        "h": 44
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Miệng khép",
+      "role": "mouth_closed",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/mouth_closed.png",
+      "zIndex": 56,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.50039,
+        "y": 0.20586
+      },
+      "bounds": {
+        "x": 1254,
+        "y": 516,
+        "w": 54,
+        "h": 22
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "brow_r",
+      "name": "Lông mày phải",
+      "role": "brow_r",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/brow_r.png",
+      "zIndex": 58,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.54,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.15
+      },
+      "bounds": {
+        "x": 1170,
+        "y": 366,
+        "w": 76,
+        "h": 24
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "brow_l",
+      "name": "Lông mày trái",
+      "role": "brow_l",
+      "group": "face",
+      "imageUrl": "/presets/hana/parts/brow_l.png",
+      "zIndex": 59,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.54,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.15
+      },
+      "bounds": {
+        "x": 1316,
+        "y": 366,
+        "w": 78,
+        "h": 24
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "hair_side_r",
+      "name": "Tóc mai phải",
+      "role": "hair_side_r",
+      "group": "hair",
+      "imageUrl": "/presets/hana/parts/hair_side_r.png",
+      "zIndex": 72,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.6,
+      "pivot": {
+        "x": 0.46,
+        "y": 0.13
+      },
+      "bounds": {
+        "x": 1118,
+        "y": 268,
+        "w": 94,
+        "h": 580
+      },
+      "meshCols": 8,
+      "meshRows": 18,
+      "physicsWeight": 1.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "hair_side_l",
+      "name": "Tóc mai trái",
+      "role": "hair_side_l",
+      "group": "hair",
+      "imageUrl": "/presets/hana/parts/hair_side_l.png",
+      "zIndex": 73,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.6,
+      "pivot": {
+        "x": 0.54,
+        "y": 0.13
+      },
+      "bounds": {
+        "x": 1344,
+        "y": 268,
+        "w": 94,
+        "h": 582
+      },
+      "meshCols": 8,
+      "meshRows": 18,
+      "physicsWeight": 1.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "front_hair",
+      "name": "Tóc mái",
+      "role": "front_hair",
+      "group": "hair",
+      "imageUrl": "/presets/hana/parts/front_hair.png",
+      "zIndex": 76,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.88,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.09
+      },
+      "bounds": {
+        "x": 1130,
+        "y": 188,
+        "w": 296,
+        "h": 226
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "physicsWeight": 1.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "accessory",
+      "name": "Kẹp hoa anh đào",
+      "role": "accessory",
+      "group": "accessory",
+      "imageUrl": "/presets/hana/parts/accessory.png",
+      "zIndex": 82,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.9,
+      "pivot": {
+        "x": 0.55,
+        "y": 0.13
+      },
+      "bounds": {
+        "x": 1384,
+        "y": 270,
+        "w": 80,
+        "h": 136
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 0.4,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    }
+  ]
+}

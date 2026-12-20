@@ -80,7 +80,8 @@ class PendulumChain {
 
 export class Live2DPhysicsEngine {
   private hairFrontChain = new PendulumChain([
-    { length: 0.78, reaction: 0.95, damping: 6.4, stiffness: 54, scale: 1.0 },
+    { length: 0.72, reaction: 1.12, damping: 5.2, stiffness: 46, scale: 0.92 },
+    { length: 0.96, reaction: 1.28, damping: 4.1, stiffness: 36, scale: 1.22 },
   ]);
   private hairSideChain = new PendulumChain([
     { length: 0.92, reaction: 1.0, damping: 5.5, stiffness: 46, scale: 0.85 },
@@ -197,6 +198,7 @@ export class Live2DPhysicsEngine {
     if (!enabled || params.physicsStrength <= 0.001) {
       return {
         hairFront: 0,
+        hairFrontTip: 0,
         hairSide1: 0,
         hairSide2: 0,
         hairBack1: 0,
@@ -236,10 +238,10 @@ export class Live2DPhysicsEngine {
     const headInertia = (-velX * 0.014 - velZ * 0.018 - velBodyX * 0.025) * strength;
     const bounceImpulse = (-this.bounce.velY * 0.55 + velBodyPosY * 0.24) * strength;
 
-    const [hairFront] = this.hairFrontChain.step(
+    const [hairFront, hairFrontTip] = this.hairFrontChain.step(
       dt,
-      gravityTilt * 0.52 + gustA * 0.25 * strength,
-      headInertia * 0.55,
+      gravityTilt * 0.78 + gustA * 0.38 * strength,
+      headInertia * 0.82 + bounceImpulse * 0.24,
       stiff,
       damp
     );
@@ -324,6 +326,7 @@ export class Live2DPhysicsEngine {
 
     return {
       hairFront,
+      hairFrontTip,
       hairSide1,
       hairSide2,
       hairBack1,

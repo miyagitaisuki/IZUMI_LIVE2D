@@ -236,6 +236,7 @@ export default function App() {
   // Studio spatial controls
   const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const isOverlayRoute = searchParams?.get('overlay') === '1';
+  const hasLockedModelParam = Boolean(searchParams?.get('model')?.trim());
   const isDesktopRoute = searchParams?.get('desktop') === '1' || Boolean(typeof window !== 'undefined' && window.nanoDesktop?.isDesktop);
   const isLocalHost =
     typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
@@ -454,6 +455,7 @@ export default function App() {
       } else if (msg.type === 'motion' && typeof msg.id === 'string') {
         setActiveMotion({ id: msg.id as MotionId, startedAt: performance.now() });
       } else if ((msg.type === 'model' || msg.type === 'model_id') && (typeof msg.modelId === 'string' || typeof msg.id === 'string')) {
+        if (isOverlayRoute && hasLockedModelParam) return;
         const targetId = msg.modelId || msg.id;
         if (msg.customModel && msg.customModel.parts) {
           setModel(applySavedHairAdjustments(msg.customModel));
@@ -603,7 +605,7 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
-        const urls = ['/presets/re7-pro/rig.json', '/presets/re7-girl/rig.json'];
+        const urls = ['/presets/hana/rig.json', '/presets/izumi/rig.json', '/presets/nagi/rig.json', '/presets/re7-pro/rig.json', '/presets/re7-girl/rig.json'];
         const loadedList: AvatarModel[] = [];
         for (const url of urls) {
           try {
@@ -618,6 +620,18 @@ export default function App() {
 
         const hiddenIds = new Set(loadHiddenPresetIds());
         const visibleBuiltIns = loadedList.filter((p) => !hiddenIds.has(p.id));
+        const modelParam = searchParams?.get('model')?.toLowerCase().trim() || '';
+        if (modelParam) {
+          const matchedParam = loadedList.find(
+            (p) => p.id.toLowerCase() === modelParam || p.id.toLowerCase().includes(modelParam) || p.name.toLowerCase().includes(modelParam)
+          );
+          if (matchedParam) {
+            setModel(applySavedHairAdjustments(matchedParam));
+            setNoModelAvailable(false);
+            setModelLoading(false);
+            return;
+          }
+        }
         const savedId = getActiveModelId();
 
         if (savedId) {

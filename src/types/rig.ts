@@ -5,6 +5,7 @@ export type PartRole =
   | 'arm_r'
   | 'arm_l'
   | 'body'
+  | 'neck'
   | 'neck_shadow'
   | 'ear_r'
   | 'ear_l'
@@ -205,6 +206,7 @@ export interface RigParams {
 
 export interface PhysicsOutputs {
   hairFront: number;
+  hairFrontTip: number;
   hairSide1: number;
   hairSide2: number;
   hairBack1: number;

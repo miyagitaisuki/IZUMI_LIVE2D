@@ -610,15 +610,13 @@ export class Live2DWebGL2Renderer {
 
     // Built-in Live2D anatomical Dynamic Draw Order:
     // L = character's left (viewer's RIGHT), R = character's right (viewer's LEFT).
-    // When looking viewer-RIGHT (angleX > 11°), far-side viewer-RIGHT ear/side-hair (ear_l / hair_side_l)
-    // gracefully step behind head_base (Z35) while near-side (hair_side_r) stays in front!
+    // When looking viewer-RIGHT (angleX > 11°), far-side ear steps behind head_base (Z16)
+    // while near-side hair_side rises slightly above front layers (keeping far-side hair_side in front of cheeks).
     const ax = params.angleX;
     if (ax > 11) {
-      if (part.role === 'hair_side_l') return { z: 28, swapped: true };
       if (part.role === 'ear_l') return { z: 16, swapped: true };
       if (part.role === 'hair_side_r') return { z: part.zIndex + 2, swapped: true };
     } else if (ax < -11) {
-      if (part.role === 'hair_side_r') return { z: 28, swapped: true };
       if (part.role === 'ear_r') return { z: 16, swapped: true };
       if (part.role === 'hair_side_l') return { z: part.zIndex + 2, swapped: true };
     }
@@ -709,7 +707,7 @@ export class Live2DWebGL2Renderer {
     const soloPartId = options.soloPartId ?? null;
 
     // Pre-compute head_base 4x4 spherical Warp Deformer lattice so Glue seam welding & Deformer visualizer share it!
-    this.populateHeadWarp(W, params);
+    this.populateHeadWarp(W, params, model.landmarks);
     const headBaseGpu = loadedByRole.get('head_base');
     this.headBoundsRef = headBaseGpu ? headBaseGpu.bounds : null;
 
@@ -798,6 +796,9 @@ export class Live2DWebGL2Renderer {
           gl.colorMask(true, true, true, true);
           gl.stencilFunc(gl.EQUAL, 1, 0xff);
           gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+          const shadowScale = model.landmarks?.faceRadius?.rx
+            ? Math.min(W / 864, Math.max(0.25, (model.landmarks.faceRadius.rx * W) / 82))
+            : W / 864;
           this.drawMesh(
             frontHairGpu,
             0.13 * fhSt.opacity,
@@ -806,8 +807,8 @@ export class Live2DWebGL2Renderer {
             st.cheekL,
             st.cheekR,
             3,
-            -yawNorm * (W * 0.0046),
-            H * 0.0085
+            -yawNorm * (4.0 * shadowScale),
+            9.8 * shadowScale
           );
           gl.disable(gl.STENCIL_TEST);
         }
@@ -909,7 +910,7 @@ export class Live2DWebGL2Renderer {
     headGpu: LoadedPartGPU | null,
     glueEnabled: boolean
   ): void {
-    const scale = W / 864;
+    const scale = lm?.faceRadius?.rx ? Math.min(W / 864, Math.max(0.25, (lm.faceRadius.rx * W) / 82)) : W / 864;
     const verts = this.deformerVerts;
     let ptr = 0;
     const pushLine = (x1: number, y1: number, x2: number, y2: number) => {
@@ -1069,10 +1070,12 @@ export class Live2DWebGL2Renderer {
    * Inner facial columns (eyes/nose/mouth) displace further than outer jaw contours so sideways turns look spherical,
    * and the ax*ay diagonal coupling term synthesizes natural 4-corner poses (UL/UR/DL/DR) without flat shearing!
    */
-  private populateHeadWarp(W: number, p: RigParams): void {
-    const scale = W / 864;
-    const ax = p.angleX / 30;
-    const ay = p.angleY / 30;
+  private populateHeadWarp(W: number, p: RigParams, lm?: AvatarLandmarks): void {
+    const scale = lm?.faceRadius?.rx ? Math.min(W / 864, Math.max(0.25, (lm.faceRadius.rx * W) / 82)) : W / 864;
+    const rawAx = p.angleX / 30;
+    const ax = Math.sign(rawAx) * (Math.abs(rawAx) <= 0.65 ? Math.abs(rawAx) : 0.65 + (Math.abs(rawAx) - 0.65) * 0.72);
+    const rawAy = p.angleY / 30;
+    const ay = Math.sign(rawAy) * (Math.abs(rawAy) <= 0.65 ? Math.abs(rawAy) : 0.65 + (Math.abs(rawAy) - 0.65) * 0.78);
     const diag = ax * ay; // Bilinear 4-corner synthesis cross-term
     const cheekPuff = clamp(p.cheekPuff, 0, 1);
     const mouthOpenY = clamp(p.mouthOpenY, 0, 1);
@@ -1159,8 +1162,10 @@ export class Live2DWebGL2Renderer {
     const out = gpu.deformedPositions;
     const uvs = gpu.uvs;
 
-    const ax = p.angleX / 30;
-    const ay = p.angleY / 30;
+    const rawAx = p.angleX / 30;
+    const ax = Math.sign(rawAx) * (Math.abs(rawAx) <= 0.65 ? Math.abs(rawAx) : 0.65 + (Math.abs(rawAx) - 0.65) * 0.72);
+    const rawAy = p.angleY / 30;
+    const ay = Math.sign(rawAy) * (Math.abs(rawAy) <= 0.65 ? Math.abs(rawAy) : 0.65 + (Math.abs(rawAy) - 0.65) * 0.78);
     const diag = ax * ay;
     const azRad = (p.angleZ * Math.PI) / 180;
     const bodyX = p.bodyAngleX / 15;
@@ -1168,7 +1173,7 @@ export class Live2DWebGL2Renderer {
     const bodyZRad = (p.bodyAngleZ * Math.PI) / 180;
     const breath = p.breath;
 
-    const scale = W / 864; // Scale pixel displacements proportionally to canvas width
+    const scale = lm?.faceRadius?.rx ? Math.min(W / 864, Math.max(0.25, (lm.faceRadius.rx * W) / 82)) : W / 864; // Scale pixel displacements proportionally to actual head width without inflating portrait models!
 
     const spineX = lm.headPivot.x * W;
     const spineY = H * 0.92;
@@ -1372,8 +1377,9 @@ export class Live2DWebGL2Renderer {
     } else if (role === 'back_hair') {
       this.warpDx.fill(0);
       this.warpDy.fill(0);
-      const s1 = phys.hairBack1 * 22 * scale;
-      const s2 = phys.hairBack2 * 40 * scale;
+      const hairPw = clamp(gpu.meta.physicsWeight ?? 1, 0.25, 1.5);
+      const s1 = phys.hairBack1 * 22 * scale * hairPw;
+      const s2 = phys.hairBack2 * 40 * scale * hairPw;
       const breathFlare = breath * 5.2 * scale;
       for (let c = 0; c < 4; c++) {
         const cn = (c - 1.5) / 1.5;
@@ -1397,8 +1403,8 @@ export class Live2DWebGL2Renderer {
 
     const bustCx = lm.bustCenter.x * W;
     const bustCy = lm.bustCenter.y * H;
-    const bustRx = Math.max(40, lm.bustCenter.w * W * 0.65);
-    const bustRy = Math.max(40, lm.bustCenter.h * H * 0.65);
+    const bustRx = Math.max(40, (lm.bustCenter.w ?? 0.18) * W * 0.65);
+    const bustRy = Math.max(40, (lm.bustCenter.h ?? 0.14) * H * 0.65);
 
     const neckZoneBottom = neckY + (neckY - headPivotY) * 0.58;
 
@@ -1588,12 +1594,19 @@ export class Live2DWebGL2Renderer {
           x = x + (tx - x) * gw * 0.65;
           y = y + (ty - y) * gw * 0.65;
         }
+      } else if (role === 'neck') {
+        [x, y] = transformNeckPoint(x, y);
       } else if (role === 'neck_shadow') {
         [x, y] = transformNeckPoint(x + ax * 4.8 * scale, y - ay * 4.8 * scale);
       } else if (role === 'back_hair') {
+        const hairPw = clamp(gpu.meta.physicsWeight ?? 1, 0.25, 1.5);
+        const pivX = gpu.meta.pivot.x * W;
+        const pivY = gpu.meta.pivot.y * H;
         const [wx, wy] = evalBezier4x4(u, v, this.warpDx, this.warpDy);
         x += wx;
         y += wy;
+        const swingPin = Math.pow(clamp(v, 0, 1), 1.15);
+        [x, y] = rotate2D(x, y, pivX, pivY, phys.hairBack1 * 0.055 * hairPw * swingPin);
         [x, y] = transformHeadPoint(x, y, -0.45, -0.32, 0.04);
       } else if (role === 'twin_tail_l' || role === 'twin_tail_r') {
         const isL = role === 'twin_tail_l';
@@ -1717,7 +1730,7 @@ export class Live2DWebGL2Renderer {
         y += -p.eyeBallY * Math.max(4.8, B.h * 0.13) + phys.eyeJellyY * 2.5 * scale;
         const side = isL ? 1 : -1;
         x = cx + (x - cx) * (1 - Math.max(0, ax * side) * 0.09);
-        [x, y] = transformHeadPoint(x, y, 0.75, 0.7, 0.05);
+        [x, y] = transformHeadPoint(x, y, 0.73, 0.69, 0.05);
       } else if (role === 'eye_l_lashes_upper' || role === 'eye_r_lashes_upper') {
         const isL = role === 'eye_l_lashes_upper';
         const openVal = isL ? eyeLOpen : eyeROpen;
@@ -1726,9 +1739,8 @@ export class Live2DWebGL2Renderer {
         const eyeH = (isL ? lm.eyeL.h : lm.eyeR.h) * H;
         const closeT = Math.max(0, 1 - openVal);
         const wideT = Math.max(0, openVal - 1);
-        // Upper lash arch sweeps cleanly down to meet the STATIONARY lower lash at 68% lower-lid line,
-        // and lifts fully with wide-open surprised eyes so sclera never pokes above the upper lash!
-        const arch = evalBezier1D(u, 0.48, 1.12, 1.12, 0.48);
+        // Taper outer/inner corners (u=0/1) so the outer lash tail never droops below the eye corner when squinting
+        const arch = evalBezier1D(u, 0.22, 1.08, 1.08, 0.22);
         y += closeT * Math.max(12 * scale, eyeH * 0.58) * arch - wideT * Math.max(9.2 * scale, eyeH * 0.34) * arch;
         if (smileVal > 0.01) {
           const smileArch = evalBezier1D(u, 0.15, -0.45, -0.45, 0.15);
@@ -1750,7 +1762,7 @@ export class Live2DWebGL2Renderer {
         y -= smileVal * 4.2 * scale * arch;
         const side = isL ? 1 : -1;
         x = cx + (x - cx) * (1 - Math.max(0, ax * side) * 0.1);
-        [x, y] = transformHeadPoint(x, y, 0.72, 0.68, 0.05);
+        [x, y] = transformHeadPoint(x, y, 0.73, 0.69, 0.05);
       } else if (role === 'eye_l_crease' || role === 'eye_r_crease') {
         const isL = role === 'eye_l_crease';
         const openVal = isL ? eyeLOpen : eyeROpen;
@@ -1831,9 +1843,10 @@ export class Live2DWebGL2Renderer {
         const midCurve = Math.sin(v * Math.PI * 0.85) * rootPin;
         const tipCurve = Math.pow(v, 1.75);
         const asym = isL ? 1.05 : 0.95;
-        x += (phys.hairSide1 * 16 * midCurve + phys.hairSide2 * 32 * tipCurve) * scale * asym;
-        y -= Math.abs(phys.hairSide2) * 6.2 * scale * tipCurve;
-        [x, y] = rotate2D(x, y, pivX, pivY, phys.hairSide1 * 0.075 * rootPin);
+        const hairPw = clamp(gpu.meta.physicsWeight ?? 1, 0.25, 1.5);
+        x += (phys.hairSide1 * 16 * midCurve + phys.hairSide2 * 32 * tipCurve) * scale * asym * hairPw;
+        y -= Math.abs(phys.hairSide2) * 6.2 * scale * tipCurve * hairPw;
+        [x, y] = rotate2D(x, y, pivX, pivY, phys.hairSide1 * 0.075 * rootPin * hairPw);
         if (flags.glueEnabled && v < 0.22) {
           const gw = 1 - smooth5(v / 0.22);
           const [gwx, gwy] = sampleHeadGlueWarp(bx, by);
@@ -1845,9 +1858,17 @@ export class Live2DWebGL2Renderer {
         const sideDepthY = 0.38 + depthT * 0.38;
         [x, y] = transformHeadPoint(x, y, sideDepthX, sideDepthY, 0.05);
       } else if (role === 'front_hair') {
-        const bend = Math.pow(Math.max(0, (v - 0.2) / 0.8), 1.65);
-        x += phys.hairFront * 16 * scale * bend;
-        y -= Math.abs(phys.hairFront) * 3.0 * scale * bend;
+        // Crown (v <= 0.22) stays pinned to skull; mid-bangs & tips follow a 2-segment S-curve pendulum
+        const pivX = (lm.bangsRoot?.x ?? gpu.meta.pivot.x) * W;
+        const pivY = (lm.bangsRoot?.y ?? gpu.meta.pivot.y) * H;
+        // Lock temple/crown root tightly (v < 0.30) so front_hair never exposes the side-hair seam on yaw
+        const localT = clamp((v - 0.28) / 0.72, 0, 1);
+        const midCurve = Math.sin(localT * Math.PI * 0.88) * Math.pow(localT, 0.9);
+        const tipCurve = Math.pow(localT, 1.65);
+        const hairPw = clamp(gpu.meta.physicsWeight ?? 1, 0.25, 1.5);
+        x += (phys.hairFront * 10 * midCurve + phys.hairFrontTip * 22 * tipCurve) * scale * hairPw;
+        y -= Math.abs(phys.hairFrontTip) * 3.6 * scale * tipCurve * hairPw;
+        [x, y] = rotate2D(x, y, pivX, pivY, phys.hairFront * 0.042 * localT * hairPw);
         // Subtle spherical 4x4 wrap inherited from head warp so bangs curve organically on 3D diagonal turns
         const [hwx, hwy] = sampleHeadGlueWarp(bx, by);
         x += hwx * 0.28;

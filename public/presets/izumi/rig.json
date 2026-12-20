@@ -1,0 +1,885 @@
+{
+  "id": "preset-izumi-v2",
+  "name": "Izumi (Blazer xanh)",
+  "version": 1,
+  "sourceImageUrl": "/presets/izumi/source.png",
+  "width": 2560,
+  "height": 2560,
+  "createdWith": "preset",
+  "createdAt": "2026-12-21T00:25:00+07:00",
+  "modelNote": "See-Through offline + MOUTH_OPEN 8x AA + clean collar hole + full clipBy masks",
+  "landmarks": {
+    "headPivot": {
+      "x": 0.5,
+      "y": 0.22400000000000003
+    },
+    "neckPivot": {
+      "x": 0.5,
+      "y": 0.250984375
+    },
+    "headCenter": {
+      "x": 0.5004,
+      "y": 0.1692
+    },
+    "faceRadius": {
+      "rx": 0.053625,
+      "ry": 0.06378125
+    },
+    "eyeR": {
+      "x": 0.47344,
+      "y": 0.17031,
+      "w": 0.025,
+      "h": 0.01875
+    },
+    "eyeL": {
+      "x": 0.52695,
+      "y": 0.17031,
+      "w": 0.02578,
+      "h": 0.01875
+    },
+    "nose": {
+      "x": 0.4984,
+      "y": 0.1879
+    },
+    "mouth": {
+      "x": 0.49961,
+      "y": 0.20586,
+      "w": 0.02109,
+      "h": 0.00859
+    },
+    "browR": {
+      "x": 0.471875,
+      "y": 0.14765625,
+      "w": 0.0296875
+    },
+    "browL": {
+      "x": 0.529296875,
+      "y": 0.14765625,
+      "w": 0.03046875
+    },
+    "earR": {
+      "x": 0.450390625,
+      "y": 0.178125
+    },
+    "earL": {
+      "x": 0.547265625,
+      "y": 0.178125
+    },
+    "cheekR": {
+      "x": 0.47112499999999996,
+      "y": 0.1859765625
+    },
+    "cheekL": {
+      "x": 0.528875,
+      "y": 0.1859765625
+    },
+    "bustCenter": {
+      "x": 0.5,
+      "y": 0.34,
+      "w": 0.16,
+      "h": 0.12
+    },
+    "hairRootR": {
+      "x": 0.455,
+      "y": 0.13
+    },
+    "hairRootL": {
+      "x": 0.545,
+      "y": 0.13
+    },
+    "bangsRoot": {
+      "x": 0.4977,
+      "y": 0.1016
+    },
+    "hasLongBackHair": true
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Tóc sau",
+      "role": "back_hair",
+      "group": "hair",
+      "imageUrl": "/presets/izumi/parts/back_hair.png",
+      "zIndex": 5,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.38,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.14
+      },
+      "bounds": {
+        "x": 1054,
+        "y": 178,
+        "w": 450,
+        "h": 448
+      },
+      "meshCols": 16,
+      "meshRows": 22,
+      "physicsWeight": 1.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "legs",
+      "name": "Chân & giày",
+      "role": "custom",
+      "group": "body",
+      "imageUrl": "/presets/izumi/parts/legs.png",
+      "zIndex": 10,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.1,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.05
+      },
+      "bounds": {
+        "x": 1090,
+        "y": 1490,
+        "w": 380,
+        "h": 914
+      },
+      "meshCols": 8,
+      "meshRows": 14,
+      "physicsWeight": 0.0,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "arm_l",
+      "name": "Tay trái",
+      "role": "arm_l",
+      "group": "body",
+      "imageUrl": "/presets/izumi/parts/arm_l.png",
+      "zIndex": 16,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.05,
+      "pivot": {
+        "x": 0.57,
+        "y": 0.27
+      },
+      "bounds": {
+        "x": 1428,
+        "y": 668,
+        "w": 228,
+        "h": 876
+      },
+      "meshCols": 10,
+      "meshRows": 18,
+      "physicsWeight": 0.85,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "arm_r",
+      "name": "Tay phải",
+      "role": "arm_r",
+      "group": "body",
+      "imageUrl": "/presets/izumi/parts/arm_r.png",
+      "zIndex": 17,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.05,
+      "pivot": {
+        "x": 0.43,
+        "y": 0.27
+      },
+      "bounds": {
+        "x": 904,
+        "y": 668,
+        "w": 228,
+        "h": 876
+      },
+      "meshCols": 10,
+      "meshRows": 18,
+      "physicsWeight": 0.85,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "neck",
+      "name": "Cổ",
+      "role": "neck",
+      "group": "body",
+      "imageUrl": "/presets/izumi/parts/neck.png",
+      "zIndex": 20,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.08,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "bounds": {
+        "x": 1218,
+        "y": 470,
+        "w": 126,
+        "h": 180
+      },
+      "meshCols": 8,
+      "meshRows": 10,
+      "physicsWeight": 0.0,
+      "followHead": 0.45,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "skirt",
+      "name": "Váy",
+      "role": "custom",
+      "group": "body",
+      "imageUrl": "/presets/izumi/parts/skirt.png",
+      "zIndex": 22,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.02,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.05
+      },
+      "bounds": {
+        "x": 988,
+        "y": 1200,
+        "w": 584,
+        "h": 570
+      },
+      "meshCols": 12,
+      "meshRows": 12,
+      "physicsWeight": 0.65,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "body",
+      "name": "Áo blazer",
+      "role": "body",
+      "group": "body",
+      "imageUrl": "/presets/izumi/parts/body.png",
+      "zIndex": 25,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "bounds": {
+        "x": 1042,
+        "y": 576,
+        "w": 476,
+        "h": 762
+      },
+      "meshCols": 16,
+      "meshRows": 24,
+      "physicsWeight": 0.15,
+      "followHead": 0.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "ear_r",
+      "name": "Tai phải",
+      "role": "ear_r",
+      "group": "head",
+      "imageUrl": "/presets/izumi/parts/ear_r.png",
+      "zIndex": 30,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.18,
+      "pivot": {
+        "x": 0.45,
+        "y": 0.18
+      },
+      "bounds": {
+        "x": 1136,
+        "y": 420,
+        "w": 52,
+        "h": 80
+      },
+      "meshCols": 6,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "ear_l",
+      "name": "Tai trái",
+      "role": "ear_l",
+      "group": "head",
+      "imageUrl": "/presets/izumi/parts/ear_l.png",
+      "zIndex": 31,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.18,
+      "pivot": {
+        "x": 0.55,
+        "y": 0.18
+      },
+      "bounds": {
+        "x": 1372,
+        "y": 418,
+        "w": 56,
+        "h": 82
+      },
+      "meshCols": 6,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "head_base",
+      "name": "Khuôn mặt",
+      "role": "head_base",
+      "group": "head",
+      "imageUrl": "/presets/izumi/parts/head_base.png",
+      "zIndex": 35,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1152,
+        "y": 270,
+        "w": 258,
+        "h": 314
+      },
+      "meshCols": 16,
+      "meshRows": 16,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "nose",
+      "name": "Mũi",
+      "role": "nose",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/nose.png",
+      "zIndex": 38,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.85,
+      "pivot": {
+        "x": 0.49844,
+        "y": 0.18789
+      },
+      "bounds": {
+        "x": 1270,
+        "y": 472,
+        "w": 12,
+        "h": 18
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_sclera",
+      "name": "Lòng trắng phải",
+      "role": "eye_r_sclera",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_r_sclera.png",
+      "zIndex": 40,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.42,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1180,
+        "y": 412,
+        "w": 64,
+        "h": 48
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_l_sclera",
+      "name": "Lòng trắng trái",
+      "role": "eye_l_sclera",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_l_sclera.png",
+      "zIndex": 41,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.42,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1316,
+        "y": 412,
+        "w": 66,
+        "h": 48
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_iris",
+      "name": "Tròng mắt phải",
+      "role": "eye_r_iris",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_r_iris.png",
+      "zIndex": 42,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.45,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1196,
+        "y": 410,
+        "w": 42,
+        "h": 48
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "eye_r_sclera"
+    },
+    {
+      "id": "eye_l_iris",
+      "name": "Tròng mắt trái",
+      "role": "eye_l_iris",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_l_iris.png",
+      "zIndex": 43,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.45,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1322,
+        "y": 410,
+        "w": 42,
+        "h": 48
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "eye_l_sclera"
+    },
+    {
+      "id": "eye_l_lashes_lower",
+      "name": "Mi dưới trái",
+      "role": "eye_l_lashes_lower",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_l_lashes_lower.png",
+      "zIndex": 45,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.48,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1330,
+        "y": 452,
+        "w": 28,
+        "h": 6
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_lashes_upper",
+      "name": "Mi trên phải",
+      "role": "eye_r_lashes_upper",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_r_lashes_upper.png",
+      "zIndex": 46,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.16
+      },
+      "bounds": {
+        "x": 1170,
+        "y": 402,
+        "w": 78,
+        "h": 50
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_l_lashes_upper",
+      "name": "Mi trên trái",
+      "role": "eye_l_lashes_upper",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_l_lashes_upper.png",
+      "zIndex": 47,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.16
+      },
+      "bounds": {
+        "x": 1312,
+        "y": 400,
+        "w": 78,
+        "h": 42
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_r_closed",
+      "name": "Mắt nhắm phải",
+      "role": "eye_r_closed",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_r_closed.png",
+      "zIndex": 48,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1170,
+        "y": 418,
+        "w": 82,
+        "h": 28
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "eye_l_closed",
+      "name": "Mắt nhắm trái",
+      "role": "eye_l_closed",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/eye_l_closed.png",
+      "zIndex": 49,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.5,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.17
+      },
+      "bounds": {
+        "x": 1308,
+        "y": 418,
+        "w": 82,
+        "h": 28
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Khoang miệng",
+      "role": "mouth_cavity",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/mouth_cavity.png",
+      "zIndex": 51,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.20625
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 506,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Lưỡi",
+      "role": "mouth_tongue",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/mouth_tongue.png",
+      "zIndex": 52,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.20625
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 506,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Răng trên",
+      "role": "mouth_teeth",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/mouth_teeth.png",
+      "zIndex": 53,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.20625
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 506,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset",
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Viền môi mở",
+      "role": "mouth_lip_open",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/mouth_lip_open.png",
+      "zIndex": 54,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.20625
+      },
+      "bounds": {
+        "x": 1248,
+        "y": 506,
+        "w": 64,
+        "h": 46
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Miệng chu / O·U",
+      "role": "mouth_pout",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/mouth_pout.png",
+      "zIndex": 55,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.77,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.20625
+      },
+      "bounds": {
+        "x": 1262,
+        "y": 508,
+        "w": 36,
+        "h": 44
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Miệng khép",
+      "role": "mouth_closed",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/mouth_closed.png",
+      "zIndex": 56,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.20625
+      },
+      "bounds": {
+        "x": 1252,
+        "y": 516,
+        "w": 54,
+        "h": 22
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "brow_r",
+      "name": "Chân mày phải",
+      "role": "brow_r",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/brow_r.png",
+      "zIndex": 58,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.54,
+      "pivot": {
+        "x": 0.47,
+        "y": 0.15
+      },
+      "bounds": {
+        "x": 1174,
+        "y": 372,
+        "w": 74,
+        "h": 16
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "brow_l",
+      "name": "Chân mày trái",
+      "role": "brow_l",
+      "group": "face",
+      "imageUrl": "/presets/izumi/parts/brow_l.png",
+      "zIndex": 59,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.54,
+      "pivot": {
+        "x": 0.53,
+        "y": 0.15
+      },
+      "bounds": {
+        "x": 1310,
+        "y": 372,
+        "w": 80,
+        "h": 16
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    },
+    {
+      "id": "front_hair",
+      "name": "Tóc mái & hai bên",
+      "role": "front_hair",
+      "group": "hair",
+      "imageUrl": "/presets/izumi/parts/front_hair.png",
+      "zIndex": 70,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.88,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.09
+      },
+      "bounds": {
+        "x": 1096,
+        "y": 216,
+        "w": 356,
+        "h": 412
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "physicsWeight": 1.0,
+      "followHead": 1.0,
+      "fullCanvas": false,
+      "source": "preset"
+    }
+  ]
+}
